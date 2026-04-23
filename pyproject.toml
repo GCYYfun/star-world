@@ -1,0 +1,22 @@
+[project]
+name = "star-world"
+version = "0.1.0"
+description = "Modern Python ECS framework for building game worlds"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["pygame-ce>=2.5.7"]
+
+[project.optional-dependencies]
+pygame = ["pygame-ce"]
+dev = ["pytest", "ruff", "mypy"]
+full = ["star-world[pygame]"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/star_world"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
